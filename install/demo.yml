@@ -1,0 +1,13 @@
+---
+- name: installing nginx in all child
+  hosts: all
+  become: yes
+  tasks:
+    - name: installing nginx in ubuntu
+      when: ansible_os_family == "Debian"
+      apt:
+        name=nginx state=present
+    - name: installing nginx in aL
+      when: ansible_os_family == "Amazon"
+      yum:
+        name=nginx state=present

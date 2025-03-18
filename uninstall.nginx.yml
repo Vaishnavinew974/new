@@ -1,0 +1,12 @@
+---
+- name: uninstall nginx
+  hosts: ubuntu
+  tasks:
+    - name: updating apt 
+      apt:
+        upgrade: yes
+        update_cache: yes
+    - name: uninstall nginx
+      service:
+        name: nginx
+        state: stopped

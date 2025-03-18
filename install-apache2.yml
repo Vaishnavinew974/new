@@ -1,0 +1,16 @@
+---
+- name: apache install
+  hosts: ubuntu
+  tasks:
+    - name: update apt module
+      apt: 
+        upgrade: yes
+        update_cache: yes
+    - name: install nginx
+      apt:
+        name: nginx
+        state: present
+    - name: service start
+      service: 
+        name: nginx
+        state: started
